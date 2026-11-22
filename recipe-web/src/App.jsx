@@ -187,6 +187,13 @@ function App() {
   const [detailReturnPage, setDetailReturnPage] = useState('custom');
   const [resultPage, setResultPage] = useState(1);
 
+  useEffect(() => {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth",
+  });
+}, [resultPage]);
+
 
 const resetCustomFilters = () => {
   setSearchInput('');
@@ -218,6 +225,13 @@ const [selectedSeasonalDetailMonth, setSelectedSeasonalDetailMonth] =
   const [seasonalMaxCalorie, setSeasonalMaxCalorie] = useState('');
   const [seasonalSort, setSeasonalSort] = useState('default');
   const [seasonalResultPage, setSeasonalResultPage] = useState(1);
+
+  useEffect(() => {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth",
+  });
+}, [seasonalResultPage]);
 
 
   useEffect(() => {
