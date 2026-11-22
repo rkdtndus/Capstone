@@ -163,8 +163,9 @@ function App() {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
-  const { favorites, isFavorite, toggleFavorite, error: favoritesError, dismissError,
-    getRecommendationCount, recommendationsError, retryRecommendations } = useFavorites();
+const { favorites, isFavorite, toggleFavorite, error: favoritesError, dismissError,
+  getRecommendationCount, recommendationsError, retryRecommendations } = useFavorites();
+
   const [recipesLoading, setRecipesLoading] = useState(true);
   const [seasonalFoodsLoading, setSeasonalFoodsLoading] = useState(true);
   const [seasonalRecipesLoading, setSeasonalRecipesLoading] = useState(true);
@@ -582,13 +583,24 @@ const resetSeasonalFilters = () => {
     setPage(target);
   }
 
-  function backFromDetail(fallbackPage) {
-    if (window.history.state?.recipeWebFromPage === fallbackPage) {
-      window.history.back();
-    } else {
-      changePage(fallbackPage);
-    }
+function backFromDetail(fallbackPage) {
+  const fromPage = window.history.state?.recipeWebFromPage;
+
+  setPage(fallbackPage);
+
+  if (fromPage === fallbackPage) {
+    window.history.back();
+  } else {
+    window.history.replaceState(
+      {
+        ...window.history.state,
+        recipeWebPage: fallbackPage,
+      },
+      '',
+      `#${fallbackPage}`
+    );
   }
+}
 
   function navigate(target) {
     if (target === 'seasonal') {
